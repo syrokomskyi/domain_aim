@@ -1,4 +1,4 @@
-import 'package:domain_aim/src/suitability.dart';
+import 'suitability.dart';
 
 import 'grade.dart';
 import 'suitabilities/personal_business_card/endings_grade.dart'
@@ -6,9 +6,6 @@ import 'suitabilities/personal_business_card/endings_grade.dart'
 import 'simple_types.dart';
 
 class Appraiser {
-  final Suitability suitability;
-  final EndingsGrade data;
-
   const Appraiser(this.suitability, this.data)
       : assert(suitability != Suitability.undefined,
             'The suitability should be defined.'),
@@ -18,6 +15,9 @@ class Appraiser {
         Suitability.personalBusinessCard,
         personal_business_car.endingsGrade,
       );
+
+  final Suitability suitability;
+  final EndingsGrade data;
 
   EndingsGrade get fit => filter([Grade.YES, Grade.Yes, Grade.yes]);
 
