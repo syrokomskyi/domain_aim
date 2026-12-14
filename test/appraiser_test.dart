@@ -46,6 +46,12 @@ void main() {
       );
     });
 
+    test('DNS names are case-insensitive and may use a root dot', () {
+      expect(appraiser.appraiseTld('COM'), Grade.YES);
+      expect(appraiser.appraiseTld('com.'), Grade.YES);
+      expect(appraiser.appraiseTld('Co.Uk'), Grade.No);
+    });
+
     test('domain name with TLD', () {
       expect(appraiser.appraiseTld('antonina.art'), isNull);
       expect(appraiser.appraiseTld('radmila.bio.com'), isNull);
@@ -66,6 +72,13 @@ void main() {
         appraiser.appraiseDomain('andrii.$testEntryEndingsGradeUnratedKey'),
         Grade.unrated,
       );
+    });
+
+    test('domain lookup is case-insensitive and accepts one root dot', () {
+      expect(appraiser.appraiseDomain('ANTONINA.ART'), Grade.yes);
+      expect(appraiser.appraiseDomain('antonina.art.'), Grade.yes);
+      expect(appraiser.appraiseDomain('VADYM.CO.UK'), Grade.No);
+      expect(appraiser.appraiseDomain(' vadym.co.uk'), isNull);
     });
   });
 

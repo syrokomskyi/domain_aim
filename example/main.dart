@@ -10,6 +10,4 @@ void main() {
   final yesFilter = appraiser.filter([Grade.YES, Grade.Yes, Grade.yes]);
   // ignore: avoid_print -- console example output
   print('Suitability for ${appraiser.suitability}: $yesFilter');
-  // ignore: avoid_print -- console example output
-  print(yesFilter);
 }

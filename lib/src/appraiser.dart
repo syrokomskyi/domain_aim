@@ -51,10 +51,18 @@ class Appraiser {
         : r;
   }
 
-  Grade? appraiseTld(String tld) => data[tld];
+  Grade? appraiseTld(String tld) => data[_canonicalDnsName(tld)];
 
   Grade? appraiseDomain(String domain) {
-    final splitted = domain.split('.');
+    final canonical = _canonicalDnsName(domain);
+    final splitted = canonical.split('.');
+    final hasInvalidLabel = splitted.any(
+      (label) => label.isEmpty || label.contains(RegExp(r'\s')),
+    );
+    if (canonical.isEmpty || hasInvalidLabel) {
+      return null;
+    }
+
     for (var i = 0; i < splitted.length; ++i) {
       final s = splitted.sublist(i).join('.');
       final r = appraiseTld(s);
@@ -68,4 +76,11 @@ class Appraiser {
 
   @override
   String toString() => '${suitability.name} $data';
+}
+
+String _canonicalDnsName(String value) {
+  final lowercased = value.toLowerCase();
+  return lowercased.length > 1 && lowercased.endsWith('.')
+      ? lowercased.substring(0, lowercased.length - 1)
+      : lowercased;
 }

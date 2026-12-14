@@ -3,6 +3,11 @@
 All notable changes to the project `DomainAim` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Made domain and TLD lookup DNS-case-insensitive and accepted one trailing root dot.
+- Removed duplicate example output.
+
 ## 0.1.4
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
