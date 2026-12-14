@@ -1,34 +1,43 @@
-# Domain Aim
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/domain_aim?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/domain_aim?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/domain_aim?style=for-the-badge)
+Appraise top-level domains for a purpose: graded suitability tables answer whether a TLD fits a use case such as a personal business card site.
 
-![Cover - Domain Aim](https://raw.githubusercontent.com/syrokomskyi/domain_aim/master/images/cover.webp)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/domain_aim.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/domain_aim)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/domain_aim?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_aim)
-[![Publisher](https://img.shields.io/pub/publisher/domain_aim?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[![Pub version](https://img.shields.io/pub/v/domain_aim.svg)](https://pub.dev/packages/domain_aim)
+[![CI](https://github.com/syrokomskyi/domain_aim/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/domain_aim/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/domain_aim)](https://pub.dev/packages/domain_aim/score)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/domain_aim/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_aim/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/domain_aim?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_aim/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/domain_aim?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/domain_aim/issues)
-[![Pub Score](https://img.shields.io/pub/points/domain_aim?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/domain_aim/score)
+[pub.dev](https://pub.dev/packages/domain_aim) | [API reference](https://pub.dev/documentation/domain_aim/latest/) | [Repository](https://github.com/syrokomskyi/domain_aim) | [License](https://github.com/syrokomskyi/domain_aim/blob/master/LICENSE)
 
-Appraises the domain name: what purposes a TLD (Top Level Domain) can be used for?
-The easy-to-use and [well-tested](https://github.com/syrokomskyi/domain_aim/tree/master/test) package.
-Feel free to use it in your awesome project.
+## Quick start
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/domain_aim/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/domain_aim)
+### AI-agent-assisted use
 
-Share some ❤️ and star repo to support the [Domain Aim](https://github.com/syrokomskyi/domain_aim).
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-_If you write an article about **DomainAim** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+**Integrate the package into your project:**
 
-## 🚀 Usage
+> Add the Dart package `domain_aim` to this project. Use `package:domain_aim/domain_aim.dart` and the package's appraiser API instead of handwritten domain suitability logic. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-### Appraising the TLD for Use as a Business Card Site
+**Rank candidate domains for a project:**
+
+> Appraise a list of candidate domain names for a personal business card site with `domain_aim` in a Dart application. Grade each domain's ending with `Appraiser.personalBusinessCard()`, print the candidates ordered by grade, and make any required project changes.
+
+### Deterministic setup
+
+Install the package:
+
+```sh
+dart pub add domain_aim
+```
+
+Import it:
+
+```dart
+import 'package:domain_aim/domain_aim.dart';
+```
+
+Appraise a TLD for use as a personal business card site:
 
 ```dart
 final appraiser = Appraiser.personalBusinessCard();
@@ -39,73 +48,103 @@ print(appraiser.appraiseTld('com'));
 YES
 ```
 
-### All suitable TLDs for Use as a Business Card Site
+## Capability map
+
+| Member | Kind | Description |
+| --- | --- | --- |
+| `Appraiser` | class | Grades TLDs and domains against one suitability table. Construct directly with custom data or through a named factory such as `Appraiser.personalBusinessCard()`. |
+| `Appraiser.appraiseTld` | method | Returns the `Grade` of one TLD or ending, or `null` when the ending is not in the table. |
+| `Appraiser.appraiseDomain` | method | Grades a full domain by matching its longest known ending, including second-level endings such as `com.au`. |
+| `Appraiser.filter` | method | Returns the endings carrying any of the given grades, grouped by grade and sorted. |
+| `Appraiser.fit` | getter | Endings graded `YES`, `Yes`, or `yes`. |
+| `Appraiser.unfit` | getter | Endings graded `NO`, `No`, or `no`. |
+| `Appraiser.rated` / `unrated` | getters | Endings with or without an explicit grade. |
+| `Grade` | enum | Seven ordered grades: `YES` > `Yes` > `yes` > `unrated` position aside, `NO` > `No` > `no` descending. |
+| `Suitability` | enum | The documented use cases; `personalBusinessCard` is the table shipped with the package. |
+| `endingsGrade` | constant map | The bundled per-ending grades for the personal-business-card suitability. |
+
+## Usage
+
+The examples assume the import:
+
+```dart
+import 'package:domain_aim/domain_aim.dart';
+```
+
+### Grade one ending
 
 ```dart
 final appraiser = Appraiser.personalBusinessCard();
-final yesFilter = appraiser.filter([Grade.YES, Grade.Yes, Grade.yes]);
-print(yesFilter);
+print(appraiser.appraiseTld('com'));
 ```
-
-Grade relevance: `YES` > `Yes` > `yes`.
 
 ```text
-{biz: YES, black: YES, com: YES, contact: YES, cool: YES, dad: YES, me: YES, one: YES, online: YES, page: YES, space: YES, best: Yes, bio: Yes, center: Yes, co: Yes, fan: Yes, gay: Yes, ink: Yes, io: Yes, it: Yes, life: Yes, live: Yes, net: Yes, pro: Yes, site: Yes, soy: Yes, website: Yes, win: Yes, actor: yes, art: yes, au: yes, band: yes, bike: yes, bingo: yes, blog: yes, boo: yes, business: yes, buzz: yes, ca: yes, cab: yes, cc: yes, cheap: yes, com.au: yes, com.mx: yes, digital: yes, direct: yes, dog: yes, expert: yes, family: yes, fun: yes, gallery: yes, glass: yes, global: yes, gold: yes, green: yes, guide: yes, guru: yes, hair: yes, holiday: yes, in: yes, info: yes, irish: yes, jp: yes, lat: yes, limited: yes, limo: yes, love: yes, men: yes, monster: yes, mx: yes, nexus: yes, ninja: yes, nl: yes, place: yes, plus: yes, pub: yes, quest: yes, red: yes, rest: yes, run: yes, ski: yes, skin: yes, social: yes, solar: yes, uk: yes, uno: yes, us: yes, vegas: yes, vision: yes, watch: yes, world: yes, xyz: yes, zip: yes, zone: yes}
+YES
 ```
 
-## Extending
+### List the suitable endings
 
-To set own grades or/and own "_domain suitablitity filter_" use this table:
+```dart
+final appraiser = Appraiser.personalBusinessCard();
+final yesEndings = appraiser.filter([Grade.YES, Grade.Yes, Grade.yes]);
+print(yesEndings.keys.take(5).toList());
+```
 
-- Google Drive [Business Card Suite / Domain aim (suitability)](https://docs.google.com/spreadsheets/d/19pdLp-b3vX9dGn3TsSvFMT5G0sdyfOhI6_Bmcdxju-I)
+```text
+[biz, black, com, contact, cool]
+```
 
-and the folder `src/suitabilities`.
+Grade relevance is `YES` > `Yes` > `yes`; the same casing scale applies to the negative grades.
 
-## ✨ What's New
+### Grade a full domain
 
-Look at [changelog](https://pub.dev/packages/domain_aim/changelog).
+```dart
+print(appraiser.appraiseDomain('myname.com.au'));
+```
 
-## 👋 Welcome
+```text
+yes
+```
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/domain_aim/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/domain_aim/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+The longest matching ending wins, so a second-level ending such as `com.au` is graded before `au`.
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+### Custom suitability tables
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+Construct `Appraiser` directly with your own `EndingsGrade` map to appraise domains for a use case the package does not ship. The bundled table originates from the maintainer's [grading spreadsheet](https://docs.google.com/spreadsheets/d/19pdLp-b3vX9dGn3TsSvFMT5G0sdyfOhI6_Bmcdxju-I).
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-The package **DomainAim** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/domain_aim). Feel free to report issues
-or create a pull-request there.
+## Platform notes and limitations
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/domain_aim).
+The package is pure Dart, offline, and runs wherever the Dart SDK runs.
 
-And here is a curated list of how you can help:
+Grades are a static curated snapshot of registry positioning and reputation; they are opinions encoded as data, not measurements, and they drift as the TLD landscape evolves. Endings missing from the table appraise to `null` rather than to a negative grade.
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+## Verification
 
-## ✅ TODO (perhaps)
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
 
-Once you start using the **DomainAim**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+See [Dart CI](https://github.com/syrokomskyi/domain_aim/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/domain_aim/tree/master/test).
 
-- Domain aims from <https://namecheap.com/domains/domain-name-search>.
-- The links to TLDs domain descriptions.
+## Contributing
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/domain_aim/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/domain_aim/issues) for bug reports and feature proposals.
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
+## Acknowledgements
 
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+No additional acknowledgements are recorded for this package.
+
+## License and attribution
+
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/domain_aim/blob/master/LICENSE).
+
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering
